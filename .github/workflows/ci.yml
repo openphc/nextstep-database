@@ -1,0 +1,18 @@
+# On every push to main that changes SQL or the migration image: build the image, push it to ghcr.io and
+# point dev at it (the reusable workflow in nextstep-deploy edits the tag there; Argo CD then deploys).
+name: build-database-image
+on:
+  push:
+    branches: [main]
+    paths: ['v*/**', 'Dockerfile', 'migrate.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  image:
+    uses: openphc/nextstep-deploy/.github/workflows/build-image.yml@main
+    with:
+      image: nextstep-database
+    secrets:
+      DEPLOY_REPO_TOKEN: ${{ secrets.DEPLOY_REPO_TOKEN }}
