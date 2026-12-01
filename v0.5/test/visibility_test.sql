@@ -51,22 +51,26 @@ INSERT INTO masterdata.location_facility (location_id, facility_id) VALUES
  (pg_temp.i('d1'), pg_temp.i('dh')),            -- the DH covers its whole district
  (pg_temp.i('v7'), pg_temp.i('phc_p'));
 
-INSERT INTO masterdata.app_user (id, name, phone, is_shared_login) VALUES
- (pg_temp.i('u_asha_a'), 'Asha A',               '+919800000001', false),
- (pg_temp.i('u_asha_b'), 'Asha B',               '+919800000002', false),
- (pg_temp.i('u_anm1'),   'ANM AAM One',          '+919800000003', false),
- (pg_temp.i('u_phc_k'),  'PHC Kheri login',      '+919800000004', true),
- (pg_temp.i('u_phc_b'),  'PHC Bhanakpur login',  '+919800000005', true),
- (pg_temp.i('u_sdh'),    'SDH login',            '+919800000006', true),
- (pg_temp.i('u_dh'),     'DH care coordinator',  '+919800000007', true),
- (pg_temp.i('u_phc_p'),  'PHC Palwal login',     '+919800000008', true);
+INSERT INTO masterdata.app_user (id, name, phone) VALUES
+ (pg_temp.i('u_asha_a'), 'Asha A',               '+919800000001'),
+ (pg_temp.i('u_asha_b'), 'Asha B',               '+919800000002'),
+ (pg_temp.i('u_anm1'),   'ANM AAM One',          '+919800000003'),
+ (pg_temp.i('u_phc_k'),  'PHC Kheri login',      '+919800000004'),
+ (pg_temp.i('u_phc_b'),  'PHC Bhanakpur login',  '+919800000005'),
+ (pg_temp.i('u_sdh'),    'SDH login',            '+919800000006'),
+ (pg_temp.i('u_dh'),     'DH care coordinator',  '+919800000007'),
+ (pg_temp.i('u_phc_p'),  'PHC Palwal login',     '+919800000008');
+
+-- Individual logins (OPHC-183): PHC staff hold MO and SDH staff hold MSW. These roles are inactive in v0.5
+-- reference data and active after 004, so the test switches them on (the same either way).
+UPDATE masterdata.role SET is_active = true WHERE code IN ('MO', 'MSW');
 
 INSERT INTO masterdata.user_role (user_id, role_id) VALUES
  (pg_temp.i('u_asha_a'), pg_temp.rl('ASHA')), (pg_temp.i('u_asha_b'), pg_temp.rl('ASHA')),
  (pg_temp.i('u_anm1'), pg_temp.rl('ANM')),
- (pg_temp.i('u_phc_k'), pg_temp.rl('FACILITY_LOGIN')), (pg_temp.i('u_phc_b'), pg_temp.rl('FACILITY_LOGIN')),
- (pg_temp.i('u_sdh'), pg_temp.rl('FACILITY_LOGIN')), (pg_temp.i('u_dh'), pg_temp.rl('CARE_COORDINATOR')),
- (pg_temp.i('u_phc_p'), pg_temp.rl('FACILITY_LOGIN'));
+ (pg_temp.i('u_phc_k'), pg_temp.rl('MO')), (pg_temp.i('u_phc_b'), pg_temp.rl('MO')),
+ (pg_temp.i('u_sdh'), pg_temp.rl('MSW')), (pg_temp.i('u_dh'), pg_temp.rl('CARE_COORDINATOR')),
+ (pg_temp.i('u_phc_p'), pg_temp.rl('MO'));
 
 INSERT INTO masterdata.user_facility (user_id, facility_id) VALUES
  (pg_temp.i('u_asha_a'), pg_temp.i('sc1')), (pg_temp.i('u_asha_b'), pg_temp.i('sc1')), (pg_temp.i('u_anm1'), pg_temp.i('sc1')),
