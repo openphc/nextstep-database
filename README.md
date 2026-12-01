@@ -6,6 +6,7 @@ migration image that applies them.
 | Path | What it is |
 | --- | --- |
 | `v0.5/` | Core design: 19 tables in four schemas (`masterdata`, `member`, `auth`, `audit`), access rules, reference data, ERD, tests |
+| `v0.6/004_individual_logins.sql` | Facility staff log in as individual users: switches off the shared-login role and column (OPHC-183) |
 | `v0.6/not-adopted/` | The PostgreSQL event queue, built and tested, not adopted: the queue is RabbitMQ (OPHC-27) |
 | `migrate.sh`, `Dockerfile` | Applies each numbered file once, records a checksum in `public.schema_migration`, stops if an applied file changed |
 
